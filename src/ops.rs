@@ -492,7 +492,7 @@ impl<T: AlgebraicFloatTrait + Neg<Output = T>> Neg for &Algebraic<T> {
 
     #[inline]
     fn neg(self) -> Self::Output {
-        Algebraic::new(-self.value)
+        -*self
     }
 }
 
