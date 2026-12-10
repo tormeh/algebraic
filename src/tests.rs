@@ -18,6 +18,20 @@ mod tests {
     use alloc::vec::Vec;
 
     #[test]
+    fn test_neg_flips_zero_sign() {
+        for value in [0.0_f32, -0.0] {
+            let wrapped = af32::new(value);
+            assert_eq!((-wrapped).to_bits(), (-value).to_bits());
+            assert_eq!((-&wrapped).to_bits(), (-value).to_bits());
+        }
+    }
+
+    #[test]
+    fn test_wrapper_constant_pattern() {
+        assert!(matches!(af32::new(f32::MAX), af32::MAX));
+    }
+
+    #[test]
     fn test_add_assign() {
         let mut a = af64::new(2.0);
         let b = af64::new(3.0);
