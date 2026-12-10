@@ -537,14 +537,17 @@ mod tests {
     }
 
     #[test]
-    fn test_mul_add() {
-        let a = af32::new(2.0);
-        let b = af32::new(3.0);
-        let c = af32::new(4.0);
-        assert_eq!(MulAdd::mul_add(a, b, c), af32::new(10.0));
+    fn test_mul_add_rounds_only_once() {
+        let a = af32::new(1.0 + f32::EPSILON);
+        let b = af32::new(1.0 - f32::EPSILON);
+        let c = af32::new(-1.0);
+        // Rounding the product before adding -1 would give zero.
+        let expected = af32::new(-f32::EPSILON * f32::EPSILON);
+        assert_eq!(Float::mul_add(a, b, c), expected);
+        assert_eq!(MulAdd::mul_add(a, b, c), expected);
 
         let mut d = a;
         d.mul_add_assign(b, c);
-        assert_eq!(d, af32::new(10.0));
+        assert_eq!(d, expected);
     }
 }
